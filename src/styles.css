@@ -1,0 +1,101 @@
+/* src/styles.css */
+:root {
+  --bg: #f7f8fb;
+  --surface: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #0b6efd; /* RP-inspired academic blue */
+  --accent: #7c3aed;  /* subtle accent */
+  --border: #e5e7eb;
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+h1, h2, h3, h4 { line-height: 1.25; margin: 0 0 12px; }
+p { margin: 0 0 12px; }
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+button, input, select {
+  font: inherit;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+button.secondary { background: #eef2ff; color: #1e3a8a; }
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+@media (max-width: 900px) {
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+}
+
+.nav {
+  display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+}
+.nav a { padding: 8px 12px; border-radius: 8px; }
+.nav a.active { background: #e6f0ff; color: #0b3b8f; }
+
+.header {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+}
+@media (max-width: 640px) {
+  .header { flex-direction: column; align-items: flex-start; }
+}
+
+.section {
+  padding: 20px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid var(--border);
+}
+
+.input-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.input-group > * { flex: 1; min-width: 220px; }
